@@ -42,24 +42,24 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="System.CommandLine" Version="2.0.6" />
-        <PackageReference Include="Serilog" Version="4.3.1" />
-        <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
-        <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
-        <PackageReference Include="Spectre.Console" Version="0.49.1" />
-        <PackageReference Include="ClosedXML" Version="0.105.0" />
+        <PackageReference Include="System.CommandLine" />
+        <PackageReference Include="Serilog" />
+        <PackageReference Include="Serilog.Exceptions" />
+        <PackageReference Include="Serilog.Sinks.Console" />
+        <PackageReference Include="Spectre.Console" />
+        <PackageReference Include="ClosedXML" />
     </ItemGroup>
 
     <ItemGroup Label="SPDX SBOM in the package">
-        <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.5" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.Sbom.Targets" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.6" />
-        <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.6" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.6" />
-        <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
-        <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+        <PackageReference Include="Serilog.Extensions.Hosting" />
+        <PackageReference Include="Serilog.Settings.Configuration" />
     </ItemGroup>
 
     <ItemGroup>
@@ -73,4 +73,4 @@
         <None Include="..\starion-s-symbol-main1-rgb.png" Pack="true" PackagePath="\" />
     </ItemGroup>
 
-</Project>
+</Project>

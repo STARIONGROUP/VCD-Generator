@@ -28,6 +28,8 @@ CI also publishes a single-file Windows binary; keep this command in sync with `
 dotnet publish VCD-Generator/VCD-Generator.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o standalone
 ```
 
+NuGet package versions are managed centrally in `Directory.Packages.props`: add or update a version there with `<PackageVersion>`, and reference the package from a project with a `<PackageReference>` that has no `Version` attribute.
+
 `Directory.Build.props` enables NuGetAudit for all packages (transitive included) and turns high/critical vulnerabilities (NU1903/NU1904) into restore errors. Fix one by updating the package, or by overriding the vulnerable transitive package with a `PackageReference` in the project that brings it in (see SECURITY.md).
 
 ## Architecture
