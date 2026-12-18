@@ -33,6 +33,24 @@ Branch | Build Status
 Master | ![Build Status](https://github.com/STARIONGROUP/VCD-Generator/actions/workflows/CodeQuality.yml/badge.svg?branch=master)
 Development | ![Build Status](https://github.com/STARIONGROUP/VCD-Generator/actions/workflows/CodeQuality.yml/badge.svg?branch=development)
 
+## Releases
+
+A release is made by the manually run Nuget-Release workflow (`.github/workflows/release.yml`), from the `development` branch, with the `<Version>` of `VCD-Generator/VCD-Generator.csproj` as its version. Its first step checks that the release can be made (the version equals `<Version>`, and the tag, the GitHub release and the version on nuget.org do not exist yet) before anything is committed, tagged or published; run it with `dry_run` to see the check and the release notes only. It publishes `vcdg` to nuget.org with trusted publishing and creates a draft GitHub release with:
+
+- the `vcdg` package, which contains an SPDX SBOM;
+- a CycloneDX SBOM of `vcdg` (`vcdg.<version>.cdx.json`) and a signed attestation binding the package to it;
+- `VCD-Generator.exe`, a self-contained, single-file Windows executable, with its build provenance attestation and `THIRD-PARTY-NOTICES.txt`.
+
+Releases are immutable once published. See [SECURITY.md](SECURITY.md) for how to verify a release and how to report a vulnerability.
+
+## Build Provenance
+
+```
+gh attestation verify VCD-Generator.exe --repo STARIONGROUP/VCD-Generator
+gh attestation verify vcdg.x.y.z.nupkg --repo STARIONGROUP/VCD-Generator --predicate-type https://cyclonedx.org/bom
+gh release verify x.y.z --repo STARIONGROUP/VCD-Generator
+```
+
 # License
 
 The VCD-Generator libraries are provided to the community under the Apache License 2.0.
